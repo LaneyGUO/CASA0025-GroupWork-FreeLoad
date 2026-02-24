@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Plantation Mapper – Ermera</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Left sidebar ─────────────────────────────────────────────────── -->
+  <aside id="sidebar">
+    <h2>☕ Coffee Plantation Mapper</h2>
+    <p class="subtitle">Ermera, Timor-Leste</p>
+
+    <!-- Year picker + load button -->
+    <div class="section">
+      <h3>Analysis Year</h3>
+      <div class="row">
+        <select id="sel-year">
+          <option value="2018">2018</option>
+          <option value="2019">2019</option>
+          <option value="2020">2020</option>
+          <option value="2021">2021</option>
+          <option value="2022" selected>2022</option>
+          <option value="2023">2023</option>
+        </select>
+        <button id="btn-load">Load layers</button>
+      </div>
+      <p id="layer-status" class="status"></p>
+    </div>
+
+    <!-- Layer toggles -->
+    <div class="section">
+      <h3>Map Layers</h3>
+      <label><input type="checkbox" id="chk-rgb"      checked /> Sentinel-2 RGB</label>
+      <label><input type="checkbox" id="chk-suitable"         /> Suitable planting areas</label>
+      <label><input type="checkbox" id="chk-coffee"           /> Classified coffee areas</label>
+      <label><input type="checkbox" id="chk-forest"           /> Classified forest areas</label>
+      <label><input type="checkbox" id="chk-urban"            /> Classified urban areas</label>
+    </div>
+
+    <!-- Area chart -->
+    <div class="section">
+      <h3>Area Statistics (ha)</h3>
+      <canvas id="area-chart" height="180"></canvas>
+    </div>
+
+    <!-- Legend -->
+    <div class="section">
+      <h3>Legend</h3>
+      <div class="legend-row"><span class="swatch" style="background:#49cc47"></span>Suitable areas</div>
+      <div class="legend-row"><span class="swatch" style="background:#2ff5ff"></span>Existing coffee</div>
+      <div class="legend-row"><span class="swatch" style="background:#ff69b4"></span>Forest</div>
+      <div class="legend-row"><span class="swatch" style="background:#800080"></span>Urban</div>
+    </div>
+  </aside>
+
+  <!-- ── Map ──────────────────────────────────────────────────────────── -->
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
